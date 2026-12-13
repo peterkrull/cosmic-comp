@@ -91,6 +91,14 @@ impl ResizeSurfaceGrab {
             return true;
         }
 
+        // The floating layout cancels the resize when the window stops floating freely.
+        if !matches!(
+            *self.window.resize_state.lock().unwrap(),
+            Some(ResizeState::Resizing(_))
+        ) {
+            return true;
+        }
+
         let (mut dx, mut dy) = (location - self.start_data.location().as_global()).into();
 
         let mut new_window_width = self.initial_window_size.w;

@@ -389,6 +389,7 @@ impl FloatingLayout {
         let layers = layer_map_for_output(&output);
         let geometry = layers.non_exclusive_zone().as_local();
 
+        mapped.cancel_resize();
         mapped.set_bounds(geometry.size.as_logical());
         mapped.set_tiled(true);
         mapped.set_maximized(true);
@@ -714,6 +715,7 @@ impl FloatingLayout {
         to: Option<Rectangle<i32, Local>>,
     ) -> Option<Rectangle<i32, Local>> {
         let mut mapped_geometry = self.space.element_geometry(window).map(RectExt::as_local)?;
+        window.cancel_resize();
         let _ = self.animations.remove(window);
 
         if let Some(to) = to {
@@ -1309,6 +1311,7 @@ impl FloatingLayout {
 
                 let new_geo = new_state.relative_geometry(output_geometry, self.gaps());
                 let (new_pos, new_size) = (new_geo.loc, new_geo.size);
+                element.cancel_resize();
                 element.set_tiled(true); // TODO: More fine grained?
                 element.set_maximized(false);
 

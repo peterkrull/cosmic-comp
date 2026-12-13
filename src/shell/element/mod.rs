@@ -330,6 +330,12 @@ impl CosmicMapped {
         }
     }
 
+    pub fn cancel_resize(&self) {
+        if self.resize_state.lock().unwrap().take().is_some() {
+            self.set_resizing(false);
+        }
+    }
+
     pub fn is_resizing(&self, pending: bool) -> Option<bool> {
         let window = match &self.element {
             CosmicMappedInternal::Stack(s) => s.active(),
